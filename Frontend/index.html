@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <script src="./script.js" defer></script>
     <script src="./carousel.js" defer></script>
 </head>
+
 <body>
 
     <!-- Header -->
@@ -39,25 +41,17 @@
         </section>
 
         <!-- I often work with -->
-        <section class="often-work">
-            <h2 class="section-label">I often work with:</h2>
-            <ul class="focus-list">
-                <li class="focus-row"><span class="focus-num">01</span> Startups</li>
-                <li class="focus-row"><span class="focus-num">02</span> Agencies</li>
-            </ul>
-        </section>
-
         <!-- I've worked with the likes of -->
         <section class="worked-with">
-            <h2 class="section-label">I've worked with the likes of:</h2>
+            <h2 class="section-label">Skills</h2>
             <div class="marquee" aria-hidden="true">
                 <div class="marquee-track" id="marquee-track">
-                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Langchain</span>
                     <span>Node.js</span><span>Python</span><span>TensorFlow</span><span>GitHub</span>
                 </div>
             </div>
         </section>
-<!-- Projects Carousel -->
+        <!-- Projects Carousel -->
         <section class="latest-work">
             <h2 class="section-title">Latest Work</h2>
 
@@ -68,44 +62,33 @@
                     <!-- card 1 -->
                     <a href="project.html?id=textutils" class="project-card">
                         <div class="card-media">
-                            <img src="./slide-2.png" alt="TextUtils screenshot">
+                            <img src="./images/home (1).png" alt="Rag Architecture">
                         </div>
                         <div class="card-body">
                             <span class="card-index">01</span>
-                            <h3 class="card-title">TextUtils</h3>
+                            <h3 class="card-title">MediRAG</h3>
                             <span class="card-more">View details <span>&rarr;</span></span>
                         </div>
                     </a>
                     <!-- card 2 -->
                     <a href="project.html?id=calculator" class="project-card">
                         <div class="card-media">
-                            <img src="./slide-3.png" alt="Online Calculator screenshot">
+                            <img src="#" alt="Detection screenshot">
                         </div>
                         <div class="card-body">
                             <span class="card-index">02</span>
-                            <h3 class="card-title">Online Calculator</h3>
+                            <h3 class="card-title">Real-Time Fraud Detection</h3>
                             <span class="card-more">View details <span>&rarr;</span></span>
                         </div>
                     </a>
                     <!-- card 3 -->
                     <a href="project.html?id=ml-projects" class="project-card">
                         <div class="card-media">
-                            <img src="./images/cancerpic1.png" alt="AI / ML projects screenshot">
+                            <img src="./cancerpic1.png" alt="Cancer Prediction">
                         </div>
                         <div class="card-body">
                             <span class="card-index">03</span>
                             <h3 class="card-title">Cancer Prediction</h3>
-                            <span class="card-more">View details <span>&rarr;</span></span>
-                        </div>
-                    </a>
-                    <!-- card 4 -->
-                    <a href="project.html?id=frontend-website" class="project-card">
-                        <div class="card-media">
-                            <img src="./Screenshot (7).png" alt="Frontend Website screenshot">
-                        </div>
-                        <div class="card-body">
-                            <span class="card-index">04</span>
-                            <h3 class="card-title">Frontend Website</h3>
                             <span class="card-more">View details <span>&rarr;</span></span>
                         </div>
                     </a>
@@ -125,22 +108,61 @@
                 <button class="carousel-arrow next" aria-label="Next projects">&#10095;</button>
             </div>
         </section>
+        <section class="often-work">
+            <h2 class="section-label">I often work with:</h2>
+            <ul class="focus-list">
+                <li class="focus-row"><span class="focus-num">01</span> Startups</li>
+                <li class="focus-row"><span class="focus-num">02</span> Agencies</li>
+            </ul>
+        </section>
+
+
+        <!-- Experience -->
+        <section class="experience" id="experience">
+            <div class="experience-header">
+                <h2 class="section-title">Experience</h2>
+                <p class="experience-subtitle">A decade of building digital products and leading engineering teams</p>
+            </div>
+            <div class="experience-timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-meta">
+                            <span class="timeline-year">2026</span>
+                            <span class="timeline-divider">·</span>
+                            <span class="timeline-company">NexviaTechnologies</span>
+                        </div>
+                        <h3 class="timeline-title">AI/ML(Intern)</h3>
+                        <p class="timeline-desc">Built a real-time fraud detection application using XGBoost with a
+                            FastAPI backend architecture that flags transactions carrying a high confidence score.</p>
+                        <p class="timeline-desc">Implemented lane detection using YOLO for real-time lane identification
+                            in driving scenes.</p>
+                        <div class="timeline-tech">
+                            <span>XGBoost</span><span>FastAPI</span><span>YOLO</span><span>Python</span><span>AI/ML</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            </div>
+        </section>
 
         <!-- Get in touch -->
         <section class="contact">
             <h2 class="section-title">Get in Touch</h2>
+            <p class="contact-subtitle">Let's build something amazing together.</p>
             <div class="social-links">
                 <a href="https://github.com/priyanshu-352" target="_blank" rel="noopener">
                     <img src="./github-mark.png" alt="GitHub" title="GitHub">
                 </a>
-                <a href="https://www.linkedin.com/in/priyanshu-sengupta-04696b223/?skipRedirect=true" target="_blank" rel="noopener">
+                <a href="https://www.linkedin.com/in/priyanshu-sengupta-04696b223/?skipRedirect=true" target="_blank"
+                    rel="noopener">
                     <img src="./linkedin-logo-png-1854.png" alt="LinkedIn" title="LinkedIn">
                 </a>
             </div>
         </section>
 
     </main>
-
     <!-- Chat UI -->
     <div id="chatbot-toggle" class="chat-toggle" onclick="toggleChatbox()"></div>
 
@@ -151,7 +173,8 @@
             Feel free to ask about his skills, education, or projects.
         </div>
         <div class="chat-input-row">
-            <input id="chat-input" type="text" placeholder="Type your query..." onkeypress="if(event.key=='Enter') sendMessage()">
+            <input id="chat-input" type="text" placeholder="Type your query..."
+                onkeypress="if(event.key=='Enter') sendMessage()">
             <button onclick="sendMessage()">Send</button>
         </div>
     </div>
@@ -237,4 +260,5 @@
     </script>
 
 </body>
+
 </html>
