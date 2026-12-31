@@ -7,6 +7,7 @@
     --line: rgba(255, 255, 255, 0.12);
     --accent: #c8ff00; /* acid lime accent (James Williams style) */
     --font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --glow: rgba(200, 255, 0, 0.25);
 }
 
 * {
@@ -20,7 +21,10 @@ html {
 }
 
 body {
-    background: var(--bg);
+    background:
+        radial-gradient(circle at 20% 30%, rgba(200, 255, 0, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(102, 126, 234, 0.06) 0%, transparent 45%),
+        var(--bg);
     color: var(--text);
     font-family: var(--font);
     line-height: 1.6;
@@ -143,6 +147,7 @@ main {
     color: var(--accent);
     position: relative;
     white-space: nowrap;
+    text-shadow: 0 0 22px var(--glow);
 }
 
 .hero-title .accent::after {
@@ -152,7 +157,7 @@ main {
     right: 0;
     bottom: 0.06em;
     height: 0.16em;
-    background: var(--accent);
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
     opacity: 0.45;
     z-index: -1;
 }
@@ -174,6 +179,10 @@ main {
     letter-spacing: -0.02em;
     margin-bottom: clamp(32px, 5vw, 72px);
     text-align: center;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 /* ============ I often work with ============ */
@@ -218,11 +227,10 @@ main {
     color: var(--muted);
     letter-spacing: 0.05em;
 }
-/* ============ Marquee (I've worked with the likes of) ============ */
 .worked-with {
     padding: clamp(40px, 6vw, 90px) 0;
     max-width: 1100px;
-    margin: 0 auto;          /* center the section */
+    margin: 0 auto;       
 }
 
 .marquee {
@@ -240,7 +248,8 @@ main {
     gap: clamp(40px, 6vw, 80px);
     width: max-content;
     white-space: nowrap;
-    animation: scroll 28s linear infinite;
+    animation: scroll 38s linear infinite;
+
 }
 
 .marquee-track span {
@@ -252,7 +261,7 @@ main {
 }
 
 .marquee:hover .marquee-track {
-    animation-play-state: paused;
+    animation-play-state:running;
 }
 
 .marquee-track span:hover {
@@ -378,6 +387,141 @@ main {
     background: var(--accent);
     color: #000;
     border-color: var(--accent);
+}
+
+/* ============ Experience ============ */
+.experience {
+    padding: clamp(80px, 10vw, 140px) 0;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.experience-header {
+    text-align: center;
+    margin-bottom: clamp(48px, 8vw, 80px);
+}
+
+.experience-subtitle {
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    margin-top: clamp(12px, 2vw, 18px);
+}
+
+.experience-timeline {
+    position: relative;
+    max-width: 740px;
+    margin: 0 auto;
+    padding-left: clamp(44px, 6vw, 64px);
+}
+
+.experience-timeline::before {
+    content: '';
+    position: absolute;
+    left: clamp(28px, 4vw, 40px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), rgba(200, 255, 0, 0));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: clamp(40px, 6vw, 60px);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: clamp(-8px, -1vw, -10px);
+    top: clamp(14px, 2vw, 18px);
+    width: clamp(14px, 2vw, 18px);
+    height: clamp(14px, 2vw, 18px);
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(200, 255, 0, 0.15);
+    z-index: 2;
+}
+
+.timeline-content {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(20px, 3vw, 28px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-content:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.timeline-year {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.timeline-divider {
+    color: var(--line);
+}
+
+.timeline-company {
+    color: var(--muted);
+}
+
+.timeline-title {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+}
+
+.timeline-desc {
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.timeline-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timeline-tech span {
+    background: rgba(200, 255, 0, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(200, 255, 0, 0.2);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-divider {
+    width: clamp(40px, 8vw, 60px);
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: clamp(24px, 4vw, 40px) auto;
+    border-radius: 2px;
 }
 
 /* ============ Get in touch ============ */
@@ -617,7 +761,6 @@ main {
     transform: translateY(0);
 }
 
-/* ============ Responsive ============ */
 @media (max-width: 640px) {
     .header-tag {
         display: none;
@@ -626,7 +769,7 @@ main {
     .hero {
         min-height: auto;
         padding: 40px 0;
-        flex-direction: column;   /* stack on small screens */
+        flex-direction: column;  
         align-items: flex-start;
         text-align: left;
     }
